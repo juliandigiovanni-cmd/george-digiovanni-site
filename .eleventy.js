@@ -18,6 +18,24 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
+  // Links that leave the site (publishers, DOIs, the SEP) and files (PDFs,
+  // the video) open in a new tab, so George's site stays open behind them.
+  // Julian's request, 2026-12-14. Done here rather than in markup so that links
+  // written in templates, in the JSON data, or added later all get it.
+  // Links between the site's own pages, mailto: and #fragments are left alone.
+  const opensInNewTab = (href) =>
+    href.startsWith("/assets/") ||
+    (/^https?:\/\//i.test(href) && !/^https?:\/\/george\.digiovanni\.ca(\/|$)/i.test(href));
+  eleventyConfig.addTransform("external-links-new-tab", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/<a\b[^>]*>/gi, (tag) => {
+      if (/\starget=/i.test(tag)) return tag;
+      const m = tag.match(/\shref="([^"]*)"/i);
+      if (!m || !opensInNewTab(m[1])) return tag;
+      return tag.replace(/>$/, ' target="_blank" rel="noopener">');
+    });
+  });
+
   // Group papers into decades, newest first, for the Research page rail.
   eleventyConfig.addFilter("byDecade", (items) => {
     const buckets = new Map();
