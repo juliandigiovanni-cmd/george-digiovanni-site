@@ -20,9 +20,10 @@ pageDescription: "Monographs, translations and edited volumes by George di Giova
       </p>
       {% if b.abstract %}<div class="pub__abstract">{{ b.abstract | safe }}</div>{% endif %}
       {% if b.note %}<p class="pub__meta">{{ b.note | safe }}</p>{% endif %}
-      {% if b.url or b.abstractsPdf %}
+      {% if b.url or b.abstractsPdf or b.prefacePdf %}
       <p class="pub__actions">
         {% if b.url %}<a href="{{ b.url }}">At the publisher</a>{% endif %}
+        {% if b.prefacePdf %}<a class="filelink" href="/assets/pdf/{{ b.prefacePdf }}">Preface</a>{% endif %}
         {% if b.abstractsPdf %}<a class="filelink" href="/assets/pdf/{{ b.abstractsPdf }}">Chapter abstracts</a>{% endif %}
       </p>
       {% endif %}

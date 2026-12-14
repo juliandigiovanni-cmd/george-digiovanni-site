@@ -100,7 +100,7 @@ Cloudflare; from a corporate IP its bot challenge can loop without ever admittin
 
 | URL | Template | What it holds |
 |---|---|---|
-| `/` | `index.njk` | Portrait hero, research tags, the biographical description, George's three most recent books, and four lines of his under them: the translation errata, two papers, the video, the CV |
+| `/` | `index.njk` | Portrait hero, research tags, the biographical description, George's four most recent books, and four lines of his under them: the translation errata, two papers, the video, the CV |
 | `/books/` | `books.njk` | All monographs, translations and edited volumes, with abstracts |
 | `/papers/` | `papers.njk` | Papers grouped by decade. Most link to a PDF; the withdrawn six are listed by title alone — see *Papers withdrawn* |
 | `/notes/` | `notes.njk` | The *Science of Logic* errata |
@@ -143,12 +143,12 @@ downloadable — see *Papers withdrawn* below.
 
 ### Book covers
 
-The three featured books on the homepage currently render as typographic title cards.
+The four featured books on the homepage currently render as typographic title cards.
 The machinery for real cover images is in place but unused: drop a jacket image in
 `src/assets/img/` and add `"cover": "<filename>"` to that book's entry in
 `books.json`, and the card switches to the image variant automatically.
 
-Switch all three or none. One photographed jacket beside two typographic cards reads
+Switch all four or none. One photographed jacket beside typographic cards reads
 as a missing image rather than a design choice. `docs/image-credits.md` records
 which jackets are still needed and why they could not be obtained.
 
@@ -182,12 +182,32 @@ impersonating it. That is why the video is hosted here rather than linked.
 ## Waiting on George
 
 - **A fresher CV.** He means to add the book now in production.
-- **The new book.** Forthcoming from Routledge in 2027. Add it to `books.json` once it
-  has a title, subtitle, and date. The homepage description already comes from its
-  author blurb.
+- **Cover photos for the four featured books.** George will send photos of the title
+  pages once *The Religiosity of Reason* is out. Switch all four at once (see *Book
+  covers*).
+- **The Religiosity of Reason: queries on his text.** See *The 2026-12-14 review*.
 
 ## Notes
 
+- **The 2026-12-14 review.** George sent the details of his last book: *The Religiosity
+  of Reason: Studies on Hegel in Dialogue with Enlightenment and Romanticism*, Routledge,
+  2027, under the rubric "Collected Studies". It is the first entry in `books.json` and
+  the fourth featured book on the homepage, because he spoke of "the four books
+  displayed". He also sent three reference notes. The originals and the corrected copies
+  are in `../14dec26/`. *The Theme* is the abstract on `/books/`. *Short Preface* and
+  *Chapter Abstracts* are linked as PDFs, exported from the `-corrected.docx` files. At
+  Julian's request the corrections fix clear typos only (ruptures, Hegel, me, my, to be,
+  at worst, in one way or other, Studies, In this, 1800, Mendelssohn, most, action, an
+  excursus, a missing space). They also renumber the abstracts 1–7, because George's
+  file had two "Study 3"s, and in the Preface they move the start of the italics from
+  partway through "Phenomenolog*y*" back to the start of *Phenomenology of Spirit*. The
+  fixes were made in the docx XML so the formatting survives. macOS would not let the
+  terminal script Word, so these two PDFs were made another way: `textutil -convert
+  html` (which keeps italics and the superscript in "18th"), then headless Chrome
+  `--print-to-pdf` with 2.5 cm margins and 12 pt justified text. That is fine for plain
+  prose. For the errata notes, export from Word as described below. Open queries for George: "religion and mortality" in Study 5 (probably
+  *morality*), and "never reducible" in *The Theme* against "never eliminable" in
+  Study 1. When the book has a Routledge page, add its `url`, and `pages` once known.
 - **Google Search Console.** The site is verified as a URL-prefix property
   (`https://george.digiovanni.ca/`) by `src/googleb8fc2c9df817cee0.html`, which
   `.eleventy.js` copies to the site root untouched. Don't delete or rename it — Google
