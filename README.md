@@ -185,6 +185,14 @@ impersonating it. That is why the video is hosted here rather than linked.
 - **Title-page photos.** George offered photos of the title pages of the four featured
   books. Jackets from Amazon went up first (2026-12-14). Use his photos instead if he
   prefers them.
+- **Book row spacing.** George doesn't love the open space beside the homepage book
+  row, compared with the full-width hero above it (relayed by Julian, 2026-12-14).
+  Since then the row has stopped at the text measure (four jackets, about 645 px), so
+  the right side of the wrap is empty. It was left as is because more books may be
+  featured. When they are, widen `.book-grid` in `src/assets/css/base.css` to the full
+  wrap, for example `repeat(auto-fill, minmax(130px, 1fr))` without the `max-width`,
+  so that the jackets fill the line under the hero. Keep the jackets at about 140 px
+  or more so they stay sharp, and check against George's taste before shipping.
 - **The Religiosity of Reason: queries on his text.** See *The 2026-12-14 review*.
 
 ## Notes
