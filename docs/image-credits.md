@@ -21,30 +21,29 @@ A frame 15 seconds into George's own 2020 video (`DI.GIOVANNI.hEGEL.bERLIN2020.m
 the parent Dropbox folder), 1280×720. Family recording, made in his apartment by a
 neighbour. The poster on `/video/`. Regenerate with `tools/poster-frame.swift`.
 
-## cover-freedom-and-religion.jpg — held, not yet used
+## Book covers
 
-Cover of *Freedom and Religion in Kant and His Immediate Successors* (Cambridge
-University Press, 2005). Publisher cover art, used on the author's own site to
-represent his own book.
-Source: https://covers.openlibrary.org/b/id/359062-L.jpg (331×500)
+The four featured books on the homepage show their jackets. Each is publisher cover
+art, used on the author's own site to represent his own book. Julian asked for them on
+2026-12-14, after George had offered to send photos of the title pages once the new
+book was out. If those photos arrive and George prefers them, they replace these.
 
-Not referenced by any page. The homepage shows typographic title cards for all three
-featured books, because jackets for the other two could not be obtained.
+| File | Book | Source | Size |
+|---|---|---|---|
+| `cover-religiosity-of-reason.jpg` | *The Religiosity of Reason* (Routledge, 2027), ISBN 9781041443865 | Amazon, `https://images-na.ssl-images-amazon.com/images/P/1041443862.01.LZZZZZZZ.jpg`, 2026-12-14 | 327×500 |
+| `cover-hegel-challenge-of-spinoza.jpg` | *Hegel and the Challenge of Spinoza* (Cambridge, 2021), ISBN 9781108842242 | Amazon, `…/images/P/1108842240.01.LZZZZZZZ.jpg`, 2026-12-14 | 340×500 |
+| `cover-science-of-logic.jpg` | *The Science of Logic* (Cambridge, 2010), ISBN 9780521832557 | Amazon, `…/images/P/0521832551.01.LZZZZZZZ.jpg`, 2026-12-14 | 340×500 |
+| `cover-freedom-and-religion.jpg` | *Freedom and Religion in Kant and His Immediate Successors* (Cambridge, 2005), ISBN 9780521844512 | Open Library, `https://covers.openlibrary.org/b/id/359062-L.jpg`, 2026-09 | 331×500 |
 
-### Jackets still needed
+Amazon's image server answers by ISBN-10 with no login. `LZZZZZZZ` is the largest
+size it serves for these; the `._SL1000_`-style variants come back at 160 px. Amazon's
+copy of the *Freedom and Religion* jacket is 314 px wide, so the Open Library copy
+stays.
 
-| Book | ISBN | Why it is missing |
-|---|---|---|
-| *Hegel and the Challenge of Spinoza* | 9781108842242 | Not on Open Library — the cover endpoint returns a 43-byte placeholder, re-confirmed 2026-09-09. `cambridge.org` and Cambridge Core were serving error pages on 2026-09-06 under an announced service suspension — "we have implemented additional assurance measures to protect our systems" |
-| *The Science of Logic* | 9780521832557 | Open Library holds a scanned **title page** for this ISBN, not the jacket. Sibling editions grouped under the same work return the cover of Pinkard's *Phenomenology of Spirit* — a different book by a different translator. Check any Open Library cover before using it |
-
-Cambridge's own book pages carry the jackets, and are the place to retry. As of
-2026-09-09 `cambridge.org` answers a command-line request with a 403 and a 1.3 KB body,
-which could equally be the suspension continuing or ordinary bot protection — the two
-are indistinguishable from `curl`, so **check in a browser** before concluding anything.
-
-George may also hold the jacket files from his publication correspondence, which would
-settle it without Cambridge.
+Look at every cover before using it. Open Library's image for the *Science of Logic*
+ISBN is a scanned title page, and its sibling editions return the cover of Pinkard's
+*Phenomenology of Spirit*, a different book by a different translator. The Amazon
+jacket used here is the Cambridge Hegel Translations cover for di Giovanni's ISBN.
 
 ### Adding a cover
 
@@ -53,6 +52,6 @@ entry in `src/_data/books.json`. The template and CSS already handle it — the 
 to a 2:3 image variant using `object-fit: contain`, so a jacket is never cropped
 through its title.
 
-Switch all three featured books or none. A single photographed jacket beside two
-typographic cards reads as a broken image rather than a design choice; this was tried
-and reverted.
+Switch all featured books or none. A single photographed jacket beside typographic
+cards reads as a broken image rather than a design choice; this was tried and
+reverted. A new featured book needs its jacket before it gets `featured: true`.

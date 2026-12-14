@@ -143,14 +143,11 @@ downloadable — see *Papers withdrawn* below.
 
 ### Book covers
 
-The four featured books on the homepage currently render as typographic title cards.
-The machinery for real cover images is in place but unused: drop a jacket image in
-`src/assets/img/` and add `"cover": "<filename>"` to that book's entry in
-`books.json`, and the card switches to the image variant automatically.
-
-Switch all four or none. One photographed jacket beside typographic cards reads
-as a missing image rather than a design choice. `docs/image-credits.md` records
-which jackets are still needed and why they could not be obtained.
+The four featured books on the homepage show their jackets, and the 2:3 image card
+variant is used automatically for any book with a `cover` in `books.json`. Without a
+`cover`, a book falls back to a typographic title card. Switch all featured books or
+none: one typographic card among jackets reads as a missing image. Each jacket's
+source is recorded in `docs/image-credits.md`.
 
 ### The video
 
@@ -182,9 +179,9 @@ impersonating it. That is why the video is hosted here rather than linked.
 ## Waiting on George
 
 - **A fresher CV.** He means to add the book now in production.
-- **Cover photos for the four featured books.** George will send photos of the title
-  pages once *The Religiosity of Reason* is out. Switch all four at once (see *Book
-  covers*).
+- **Title-page photos.** George offered photos of the title pages of the four featured
+  books. Jackets from Amazon went up first (2026-12-14). Use his photos instead if he
+  prefers them.
 - **The Religiosity of Reason: queries on his text.** See *The 2026-12-14 review*.
 
 ## Notes
@@ -207,7 +204,7 @@ impersonating it. That is why the video is hosted here rather than linked.
   `--print-to-pdf` with 2.5 cm margins and 12 pt justified text. That is fine for plain
   prose. For the errata notes, export from Word as described below. Open queries for George: "religion and mortality" in Study 5 (probably
   *morality*), and "never reducible" in *The Theme* against "never eliminable" in
-  Study 1. When the book has a Routledge page, add its `url`, and `pages` once known.
+  Study 1. Its Routledge page and page count (188) were added on 2026-12-14.
 - **New tabs.** Links that leave the site and links to files (anything under
   `/assets/`, such as the PDFs) open in a new tab, so George's site stays open behind
   them. Julian asked for this on 2026-12-14. A transform in `.eleventy.js` adds
