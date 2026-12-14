@@ -48,9 +48,8 @@ jacket used here is the Cambridge Hegel Translations cover for di Giovanni's ISB
 ### Adding a cover
 
 Drop the file in `src/assets/img/` and add `"cover": "<filename>"` to that book's
-entry in `src/_data/books.json`. The template and CSS already handle it — the card switches
-to a 2:3 image variant using `object-fit: contain`, so a jacket is never cropped
-through its title.
+entry in `src/_data/books.json`. The template and CSS already handle it — the card shows the
+jacket uncropped at its own proportions, with a linked caption under it.
 
 Switch all featured books or none. A single photographed jacket beside typographic
 cards reads as a broken image rather than a design choice; this was tried and

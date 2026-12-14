@@ -225,25 +225,56 @@ img { max-width: 100%; height: auto; display: block; }
 
 .book-grid {
   display: grid;
-  /* Capped rather than fluid: cover scans are only ~330px wide, so letting a
-     card grow past ~220px renders them below 1.5x and they go soft. */
-  grid-template-columns: repeat(auto-fit, minmax(170px, 220px));
-  gap: var(--space-lg);
+  /* Four jackets across the text measure, so the row lines up with the
+     paragraphs under it. At this width a jacket is ~140px; the images are
+     314–340px wide, which keeps them sharp on high-density screens. */
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--measure);
+  gap: 1.75rem;
+  align-items: start;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-
-.book-card { display: flex; flex-direction: column; gap: 0.7rem; }
-
-/* Image variant. Book jackets are ~2:3; `contain` on the paper ground letterboxes
-   covers whose proportions differ slightly rather than cropping the title off. */
-.book-card__cover--image {
-  aspect-ratio: 2 / 3;
-  display: block;
-  padding: 0;
+@media (max-width: 38rem) {
+  .book-grid { grid-template-columns: repeat(2, 1fr); }
 }
-.book-card__cover--image img { width: 100%; height: 100%; object-fit: contain; }
+
+.book-card { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* Image variant: the jacket itself, at its own proportions, lifted off the
+   page with the portrait's shadow. No mat or frame. */
+.book-card__cover--image {
+  display: block;
+  line-height: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  outline: 1px solid var(--rule);
+  box-shadow: 0 1px 3px rgb(36 29 23 / 0.10), 0 8px 22px -12px rgb(36 29 23 / 0.22);
+}
+.book-card__cover--image img { width: 100%; height: auto; display: block; }
+a.book-card:hover .book-card__cover--image {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 5px rgb(36 29 23 / 0.14), 0 12px 26px -12px rgb(36 29 23 / 0.32);
+}
+
+/* The caption is what says "this is a link", on touch screens too. */
+.book-card__caption { display: flex; flex-direction: column; gap: 0.2rem; }
+.book-card__caption-title {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: var(--rule-strong);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+a.book-card:hover .book-card__caption-title,
+a.book-card:focus-visible .book-card__caption-title {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+.book-card__caption-year { font-size: 0.75rem; color: var(--ink-faint); }
 
 .book-card__cover {
   aspect-ratio: 3 / 4;

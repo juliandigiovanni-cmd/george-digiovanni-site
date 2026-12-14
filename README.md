@@ -143,8 +143,11 @@ downloadable — see *Papers withdrawn* below.
 
 ### Book covers
 
-The four featured books on the homepage show their jackets, and the 2:3 image card
-variant is used automatically for any book with a `cover` in `books.json`. Without a
+The four featured books on the homepage show their jackets: bare, at their own
+proportions, with the portrait's shadow and a linked caption (title and year) under
+each. The row is four columns across the text measure, so it lines up with the
+paragraphs below, and two columns on a phone. Any book with a `cover` in `books.json`
+gets this automatically. Without a
 `cover`, a book falls back to a typographic title card. Switch all featured books or
 none: one typographic card among jackets reads as a missing image. Each jacket's
 source is recorded in `docs/image-credits.md`.

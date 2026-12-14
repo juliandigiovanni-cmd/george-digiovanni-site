@@ -37,8 +37,12 @@ layout: base.njk
     <li>
       <a class="book-card" href="/books/#{{ b.title | slugify }}">
         {% if b.cover %}
-        <span class="book-card__cover book-card__cover--image">
-          <img src="/assets/img/{{ b.cover }}" alt="Cover of {{ b.title }}" loading="lazy">
+        <span class="book-card__cover--image">
+          <img src="/assets/img/{{ b.cover }}" alt="" loading="lazy">
+        </span>
+        <span class="book-card__caption">
+          <span class="book-card__caption-title">{{ b.title }}</span>
+          <span class="book-card__caption-year">{{ b.year }}</span>
         </span>
         {% else %}
         <span class="book-card__cover">
