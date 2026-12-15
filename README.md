@@ -146,9 +146,10 @@ downloadable — see *Papers withdrawn* below.
 The five featured books on the homepage show their jackets: bare, at their own
 proportions, with the portrait's shadow and a linked caption (title and year) under
 each. The row is five columns across the full page width, under the hero, then three
-on a tablet and two on a phone. A book can set `coverYear` to caption its jacket
-with a different year from `year`. The Jacobi translation does this: the jacket is
-the 2009 paperback, which George asked for, while `/books/` keeps 1994. Any book with a `cover` in `books.json`
+on a tablet and two on a phone. A book can set `captionDate` to replace the year
+under its jacket. The Jacobi translation uses it for "1994, updated 2009", because
+the jacket is the 2009 paperback George asked for and the row should still read in
+date order. `/books/` keeps `year`, 1994. Any book with a `cover` in `books.json`
 gets this automatically. Without a
 `cover`, a book falls back to a typographic title card. Switch all featured books or
 none: one typographic card among jackets reads as a missing image. Each jacket's

@@ -42,7 +42,7 @@ layout: base.njk
         </span>
         <span class="book-card__caption">
           <span class="book-card__caption-title">{{ b.title }}</span>
-          <span class="book-card__caption-year">{{ b.coverYear or b.year }}</span>
+          <span class="book-card__caption-year">{{ b.captionDate or b.year }}</span>
         </span>
         {% else %}
         <span class="book-card__cover">
