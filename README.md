@@ -100,7 +100,7 @@ Cloudflare; from a corporate IP its bot challenge can loop without ever admittin
 
 | URL | Template | What it holds |
 |---|---|---|
-| `/` | `index.njk` | Portrait hero, research tags, the biographical description, George's four most recent books, and four lines of his under them: the translation errata, two papers, the video, the CV |
+| `/` | `index.njk` | Portrait hero, research tags, the biographical description, George's five featured books, and four lines of his under them: the translation errata, two papers, the video, the CV |
 | `/books/` | `books.njk` | All monographs, translations and edited volumes, with abstracts |
 | `/papers/` | `papers.njk` | Papers grouped by decade. Most link to a PDF; the withdrawn six are listed by title alone — see *Papers withdrawn* |
 | `/notes/` | `notes.njk` | The *Science of Logic* errata |
@@ -143,10 +143,12 @@ downloadable — see *Papers withdrawn* below.
 
 ### Book covers
 
-The four featured books on the homepage show their jackets: bare, at their own
+The five featured books on the homepage show their jackets: bare, at their own
 proportions, with the portrait's shadow and a linked caption (title and year) under
-each. The row is four columns across the text measure, so it lines up with the
-paragraphs below, and two columns on a phone. Any book with a `cover` in `books.json`
+each. The row is five columns across the full page width, under the hero, then three
+on a tablet and two on a phone. A book can set `coverYear` to caption its jacket
+with a different year from `year`. The Jacobi translation does this: the jacket is
+the 2009 paperback, which George asked for, while `/books/` keeps 1994. Any book with a `cover` in `books.json`
 gets this automatically. Without a
 `cover`, a book falls back to a typographic title card. Switch all featured books or
 none: one typographic card among jackets reads as a missing image. Each jacket's
@@ -185,14 +187,10 @@ impersonating it. That is why the video is hosted here rather than linked.
 - **Title-page photos.** George offered photos of the title pages of the four featured
   books. Jackets from Amazon went up first (2026-12-14). Use his photos instead if he
   prefers them.
-- **Book row spacing.** George doesn't love the open space beside the homepage book
-  row, compared with the full-width hero above it (relayed by Julian, 2026-12-14).
-  Since then the row has stopped at the text measure (four jackets, about 645 px), so
-  the right side of the wrap is empty. It was left as is because more books may be
-  featured. When they are, widen `.book-grid` in `src/assets/css/base.css` to the full
-  wrap, for example `repeat(auto-fill, minmax(130px, 1fr))` without the `max-width`,
-  so that the jackets fill the line under the hero. Keep the jackets at about 140 px
-  or more so they stay sharp, and check against George's taste before shipping.
+- **Book row spacing.** George didn't love the open space beside the homepage book
+  row (relayed by Julian, 2026-12-14). When the Jacobi translation became the fifth
+  featured book (2026-12-15), the row was widened to the full page width, five across.
+  Check that he likes it.
 - **The Religiosity of Reason: queries on his text.** See *The 2026-12-14 review*.
 
 ## Notes

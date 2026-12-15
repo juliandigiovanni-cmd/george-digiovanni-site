@@ -225,16 +225,19 @@ img { max-width: 100%; height: auto; display: block; }
 
 .book-grid {
   display: grid;
-  /* Four jackets across the text measure, so the row lines up with the
-     paragraphs under it. At this width a jacket is ~140px; the images are
-     314–340px wide, which keeps them sharp on high-density screens. */
-  grid-template-columns: repeat(4, 1fr);
-  max-width: var(--measure);
+  /* Five jackets across the full wrap, under the hero, so the row has no
+     empty space beside it (George disliked that). At the widest a jacket is
+     ~175px; the images are 314–340px wide, which keeps them sharp on
+     high-density screens. Three columns on tablets, two on phones. */
+  grid-template-columns: repeat(5, 1fr);
   gap: 1.75rem;
   align-items: start;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+@media (max-width: 50rem) {
+  .book-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 38rem) {
   .book-grid { grid-template-columns: repeat(2, 1fr); }

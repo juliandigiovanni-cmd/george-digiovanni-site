@@ -23,7 +23,7 @@ neighbour. The poster on `/video/`. Regenerate with `tools/poster-frame.swift`.
 
 ## Book covers
 
-The four featured books on the homepage show their jackets. Each is publisher cover
+The five featured books on the homepage show their jackets. Each is publisher cover
 art, used on the author's own site to represent his own book. Julian asked for them on
 2026-12-14, after George had offered to send photos of the title pages once the new
 book was out. If those photos arrive and George prefers them, they replace these.
@@ -34,6 +34,7 @@ book was out. If those photos arrive and George prefers them, they replace these
 | `cover-hegel-challenge-of-spinoza.jpg` | *Hegel and the Challenge of Spinoza* (Cambridge, 2021), ISBN 9781108842242 | Amazon, `…/images/P/1108842240.01.LZZZZZZZ.jpg`, 2026-12-14 | 340×500 |
 | `cover-science-of-logic.jpg` | *The Science of Logic* (Cambridge, 2010), ISBN 9780521832557 | Amazon, `…/images/P/0521832551.01.LZZZZZZZ.jpg`, 2026-12-14 | 340×500 |
 | `cover-freedom-and-religion.jpg` | *Freedom and Religion in Kant and His Immediate Successors* (Cambridge, 2005), ISBN 9780521844512 | Open Library, `https://covers.openlibrary.org/b/id/359062-L.jpg`, 2026-09 | 331×500 |
+| `cover-jacobi-main-philosophical-writings.jpg` | *Friedrich Heinrich Jacobi: The Main Philosophical Writings and the Novel Allwill* (McGill-Queen's, 1994), the 2009 paperback, ISBN 9780773536296. George asked for the paperback | Amazon, `…/images/P/0773536299.01.LZZZZZZZ.jpg`, 2026-12-15 | 333×500 |
 
 Amazon's image server answers by ISBN-10 with no login. `LZZZZZZZ` is the largest
 size it serves for these; the `._SL1000_`-style variants come back at 160 px. Amazon's
