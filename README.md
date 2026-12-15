@@ -214,6 +214,10 @@ impersonating it. That is why the video is hosted here rather than linked.
   prose. For the errata notes, export from Word as described below. Open queries for George: "religion and mortality" in Study 5 (probably
   *morality*), and "never reducible" in *The Theme* against "never eliminable" in
   Study 1. Its Routledge page and page count (188) were added on 2026-12-14.
+- **Stylesheet cache-busting.** The two stylesheet links carry `?v=<build id>`, set
+  by `buildId` in `.eleventy.js`. GitHub Pages lets browsers cache files for 10
+  minutes, and without the query a browser kept the old `base.css` after the Jacobi
+  deploy (2026-12-15), so the book row still showed four columns. Don't remove it.
 - **New tabs.** Links that leave the site and links to files (anything under
   `/assets/`, such as the PDFs) open in a new tab, so George's site stays open behind
   them. Julian asked for this on 2026-12-14. A transform in `.eleventy.js` adds

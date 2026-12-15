@@ -17,6 +17,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("src/assets/**/*.md");
 
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
+  // Appended to the stylesheet URLs so each deploy's CSS reaches browsers at once
+  // instead of after Pages' 10-minute cache. See README.
+  eleventyConfig.addGlobalData("buildId", Date.now().toString(36));
 
   // Links that leave the site (publishers, DOIs, the SEP) and files (PDFs,
   // the video) open in a new tab, so George's site stays open behind them.

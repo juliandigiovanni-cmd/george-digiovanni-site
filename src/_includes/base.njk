@@ -6,8 +6,8 @@
 <title>{% if title %}{{ title }} — {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
 <meta name="description" content="{{ pageDescription or site.description }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/theme-george.css">
+<link rel="stylesheet" href="/assets/css/base.css?v={{ buildId }}">
+<link rel="stylesheet" href="/assets/css/theme-george.css?v={{ buildId }}">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
