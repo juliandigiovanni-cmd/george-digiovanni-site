@@ -92,8 +92,11 @@
   margin: 0 0 var(--space-md);
 }
 
+/* The homepage text runs to the full wrap, level with the five-book row
+   under it, so the page has one right edge (Julian, 2026-12-15). Other
+   pages keep .prose's 68ch measure. */
 .hero__welcome {
-  max-width: 62ch;
+  max-width: none;
   margin-top: var(--space-md);
 }
 
@@ -127,7 +130,8 @@
 
 /* --- the homepage notes under the books --------------------------- */
 
-.home-notes { margin-top: var(--space-lg); }
+/* Full wrap, like the book row above it; overrides .prose's 68ch. */
+.home-notes { margin-top: var(--space-lg); max-width: none; }
 
 /* --- the video page ------------------------------------------------
    George's 2020 presentation, self-hosted as a 720p H.264 MP4 so it
